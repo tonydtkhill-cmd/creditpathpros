@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Learn — CreditPathPros</title>
+<meta name="description" content="Free credit education. Articles on disputes, credit scores, reading reports, and rebuilding — all in plain English.">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f2c5c">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brand"><img src="icon.svg" alt="">CreditPathPros</a>
+    <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="toolkit.html">Toolkit</a></li>
+      <li><a href="learn.html">Learn</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" style="padding: 60px 20px;">
+  <div class="hero-inner">
+    <span class="badge" style="background: rgba(255,255,255,0.15); color: white;">Learn</span>
+    <h1>Credit, explained without the jargon.</h1>
+    <p>Straightforward guides on how credit actually works — and how to make it work for you.</p>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Featured Article</h2>
+  <div class="card hover" style="border-left: 4px solid var(--emerald);">
+    <span class="badge">Most Read</span>
+    <h3 style="font-size: 1.4rem;">Disputing Online Is the Fastest Way to Fix Credit Errors</h3>
+    <p>Mailing certified letters used to be the gold standard. Today, filing disputes directly on Experian, Equifax, and TransUnion's websites is faster, cheaper, and just as legally protected. Here's exactly how to do it.</p>
+    <a href="articles/disputing-online-fastest.html" class="arrow">Read the full article →</a>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 20px;">
+  <h2>All Articles</h2>
+  <div class="grid cols-2">
+    <div class="card hover">
+      <div class="icon">⚡</div>
+      <h3>Disputing Online Is the Fastest Way</h3>
+      <p>Why online disputes beat certified mail — and step-by-step links to file with all three bureaus.</p>
+      <a href="articles/disputing-online-fastest.html" class="arrow">Read →</a>
+    </div>
+    <div class="card hover">
+      <div class="icon">📊</div>
+      <h3>Credit Score Basics</h3>
+      <p>What the numbers actually mean, what moves them, and what myths to ignore.</p>
+      <a href="articles/credit-score-basics.html" class="arrow">Read →</a>
+    </div>
+    <div class="card hover">
+      <div class="icon">📄</div>
+      <h3>How to Read Your Credit Report</h3>
+      <p>A section-by-section walkthrough of what you're looking at when you pull your report.</p>
+      <a href="articles/reading-your-credit-report.html" class="arrow">Read →</a>
+    </div>
+    <div class="card hover" style="opacity: 0.6;">
+      <div class="icon">🔒</div>
+      <h3>Coming Soon: Identity Theft Recovery</h3>
+      <p>A complete step-by-step plan if your identity has been stolen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <h2>Question we haven't answered?</h2>
+  <p>Send us a message and we'll help — and probably write an article about it.</p>
+  <a href="contact.html" class="btn">Contact Us</a>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h4>CreditPathPros</h4>
+      <p>Free tools and honest guidance to help you take control of your credit — the right way.</p>
+    </div>
+    <div><h4>Site</h4><ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="toolkit.html">Toolkit</a></li>
+      <li><a href="learn.html">Learn</a></li>
+      <li><a href="services.html">Services</a></li>
+    </ul></div>
+    <div><h4>Company</h4><ul>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul></div>
+    <div><h4>Contact</h4><ul>
+      <li><a href="mailto:info@creditpathpros.com">info@creditpathpros.com</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div>© <span id="year"></span> CreditPathPros. All rights reserved.</div>
+    <div class="footer-legal"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a></div>
+  </div>
+</footer>
+
+<button class="btn install-btn" id="installBtn">📲 Install App</button>
+<script src="js/main.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

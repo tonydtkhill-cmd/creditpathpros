@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services & Consultations — CreditPathPros</title>
+<meta name="description" content="One-on-one credit consultations, digital products, and recommended tools to help you build and repair your credit the right way.">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f2c5c">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  .service-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 35px 30px;
+    box-shadow: 0 2px 12px rgba(15, 44, 92, 0.06);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+  .service-card h3 {
+    color: var(--navy);
+    margin-top: 15px;
+    font-size: 1.4rem;
+  }
+  .service-card .price {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--emerald);
+    margin: 10px 0;
+  }
+  .service-card .price small {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+  .service-card ul {
+    padding-left: 20px;
+    color: var(--text-muted);
+    flex-grow: 1;
+  }
+  .service-card ul li { margin: 8px 0; }
+  .service-card .btn {
+    margin-top: 20px;
+    width: 100%;
+    text-align: center;
+  }
+  .linktree-card {
+    background: linear-gradient(135deg, var(--navy) 0%, #1a4285 100%);
+    color: white;
+    border-radius: 16px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(15, 44, 92, 0.2);
+  }
+  .linktree-card h3 {
+    color: white;
+    font-size: 1.6rem;
+    margin: 15px 0;
+  }
+  .linktree-card p { color: rgba(255,255,255,0.9); }
+  .linktree-card .btn {
+    background: var(--emerald);
+    color: white;
+    font-size: 1.1rem;
+    padding: 14px 32px;
+    margin-top: 20px;
+  }
+  .linktree-card .btn:hover { background: #0d9968; }
+  .affiliate-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .affiliate-card h4 {
+    color: var(--navy);
+    margin: 10px 0;
+    font-size: 1.15rem;
+  }
+  .affiliate-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    flex-grow: 1;
+  }
+  .affiliate-card .btn-secondary {
+    display: inline-block;
+    background: white;
+    color: var(--navy);
+    border: 2px solid var(--navy);
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: 600;
+    text-decoration: none;
+    font-size: 0.9rem;
+    margin-top: 15px;
+    text-align: center;
+  }
+  .affiliate-card .btn-secondary:hover { background: var(--navy); color: white; }
+  .affiliate-tag {
+    display: inline-block;
+    background: #fff4e5;
+    color: #a06010;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brand"><img src="icon.svg" alt="">CreditPathPros</a>
+    <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="toolkit.html">Toolkit</a></li>
+      <li><a href="learn.html">Learn</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="hero-inner">
+    <span class="badge" style="background: rgba(255,255,255,0.15); color: white;">Services</span>
+    <h1>Real help. Real results. No gimmicks.</h1>
+    <p>Whether you need a one-on-one conversation, a downloadable guide, or a recommendation for the right tool — everything here is designed to move you forward.</p>
+  </div>
+</section>
+
+<!-- CONSULTATIONS -->
+<section class="section">
+  <div class="section-head">
+    <span class="badge">One-on-One</span>
+    <h2>Personal Consultations</h2>
+    <p>Sometimes you just need someone to look at your situation with you and tell you what to do next. That's what these are for.</p>
+  </div>
+
+  <div class="grid cols-3 narrow">
+
+    <div class="service-card">
+      <span class="badge">Start Here</span>
+      <h3>Free 15-Minute Intro Call</h3>
+      <div class="price">Free <small>/ 15 min</small></div>
+      <ul>
+        <li>Quick overview of your credit situation</li>
+        <li>Honest assessment of what's realistic</li>
+        <li>Recommendation on next steps</li>
+        <li>Zero pressure, zero obligation</li>
+      </ul>
+      <a href="contact.html" class="btn">Book Free Call</a>
+    </div>
+
+    <div class="service-card" style="border: 2px solid var(--emerald); position: relative;">
+      <div style="position: absolute; top: -12px; right: 20px; background: var(--emerald); color: white; padding: 4px 12px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;">MOST POPULAR</div>
+      <span class="badge">Deep Dive</span>
+      <h3>Full Credit Consultation</h3>
+      <div class="price">$[YOUR PRICE] <small>/ 60 min</small></div>
+      <ul>
+        <li>Complete review of all three credit reports</li>
+        <li>Identify errors, negative items, and opportunities</li>
+        <li>Custom action plan tailored to your goals</li>
+        <li>Answers to every question you have</li>
+        <li>Follow-up notes emailed after the call</li>
+      </ul>
+      <a href="contact.html" class="btn">Book Consultation</a>
+    </div>
+
+    <div class="service-card">
+      <span class="badge">Ongoing</span>
+      <h3>Monthly Coaching</h3>
+      <div class="price">$[YOUR PRICE] <small>/ month</small></div>
+      <ul>
+        <li>Two 30-minute check-ins per month</li>
+        <li>Ongoing dispute strategy support</li>
+        <li>Text/email support between calls</li>
+        <li>Progress tracking and accountability</li>
+        <li>Cancel anytime</li>
+      </ul>
+      <a href="contact.html" class="btn">Learn More</a>
+    </div>
+
+  </div>
+
+  <div class="info-box narrow" style="margin-top: 40px;">
+    <strong>Consultations happen via:</strong> Zoom, Google Meet, or phone — whichever you prefer. After you book, you'll get a confirmation with the link or number to use.
+  </div>
+</section>
+
+<!-- DIGITAL PRODUCTS -->
+<section class="section" style="background: var(--panel);">
+  <div class="section-head">
+    <span class="badge">Do It Yourself</span>
+    <h2>Digital Products & Guides</h2>
+    <p>Prefer to work at your own pace? Downloadable templates, guides, and toolkits built from real client work.</p>
+  </div>
+
+  <div class="narrow">
+    <div class="linktree-card">
+      <div style="font-size: 3rem;">🔗</div>
+      <h3>Browse All Digital Products</h3>
+      <p style="font-size: 1.05rem; max-width: 500px; margin: 15px auto;">Dispute letter templates, credit-building guides, budgeting tools, and more — all available for instant download.</p>
+      <a href="https://linktr.ee/tonydtkhill" target="_blank" rel="noopener" class="btn">Visit the Shop →</a>
+      <p style="font-size: 0.85rem; margin-top: 20px; color: rgba(255,255,255,0.7);">Opens in a new tab · linktr.ee/tonydtkhill</p>
+    </div>
+  </div>
+</section>
+
+<!-- RECOMMENDED TOOLS / AFFILIATES -->
+<section class="section">
+  <div class="section-head">
+    <span class="badge">Recommended</span>
+    <h2>Tools & Services We Trust</h2>
+    <p>These are the third-party tools and services we recommend to clients — the ones that actually work. Some links are affiliate links, meaning we may earn a small commission if you sign up, at no extra cost to you.</p>
+  </div>
+
+  <div class="grid cols-3 narrow">
+
+    <div class="affiliate-card">
+      <span class="affiliate-tag">Credit Monitoring</span>
+      <h4>[TOOL NAME]</h4>
+      <p>[Short description of what this tool does and why you recommend it — e.g., "Free credit monitoring across all three bureaus with real-time alerts."]</p>
+      <a href="[YOUR AFFILIATE LINK]" target="_blank" rel="noopener sponsored" class="btn-secondary">Learn More →</a>
+    </div>
+
+    <div class="affiliate-card">
+      <span class="affiliate-tag">Credit Building</span>
+      <h4>[TOOL NAME]</h4>
+      <p>[Short description — e.g., "A secured credit card that reports to all three bureaus and helps establish payment history."]</p>
+      <a href="[YOUR AFFILIATE LINK]" target="_blank" rel="noopener sponsored" class="btn-secondary">Learn More →</a>
+    </div>
+
+    <div class="affiliate-card">
+      <span class="affiliate-tag">Score Boost</span>
+      <h4>[TOOL NAME]</h4>
+      <p>[Short description — e.g., "Get credit for on-time rent, phone, and utility payments — items that don't normally report to bureaus."]</p>
+      <a href="[YOUR AFFILIATE LINK]" target="_blank" rel="noopener sponsored" class="btn-secondary">Learn More →</a>
+    </div>
+
+    <div class="affiliate-card">
+      <span class="affiliate-tag">Identity Protection</span>
+      <h4>[TOOL NAME]</h4>
+      <p>[Short description — e.g., "Comprehensive identity theft monitoring and insurance for peace of mind."]</p>
+      <a href="[YOUR AFFILIATE LINK]" target="_blank" rel="noopener sponsored" class="btn-secondary">Learn More →</a>
+    </div>
+
+    <div class="affiliate-card">
+      <span class="affiliate-tag">Banking</span>
+      <h4>[TOOL NAME]</h4>
+      <p>[Short description — e.g., "A high-yield savings account with no fees and instant transfers to help you build an emergency fund."]</p>
+      <a href="[YOUR AFFILIATE LINK]" target="_blank" rel="noopener sponsored" class="btn-secondary">Learn More →</a>
+    </div>
+
+    <div class="affiliate-card">
+      <span class="affiliate-tag">Credit Reports</span>
+      <h4>[TOOL NAME]</h4>
+      <p>[Short description — e.g., "Access all three bureau credit reports and FICO scores in one place, updated monthly."]</p>
+      <a href="[YOUR AFFILIATE LINK]" target="_blank" rel="noopener sponsored" class="btn-secondary">Learn More →</a>
+    </div>
+
+  </div>
+
+  <div class="warning-box narrow" style="margin-top: 40px;">
+    <strong>Affiliate disclosure:</strong> Some of the links on this page are affiliate links. If you click one and sign up for a service, we may receive a small commission — at no extra cost to you. We only recommend tools we'd use ourselves. See our <a href="terms.html">Terms of Use</a> for more.
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" style="background: var(--panel);">
+  <div class="section-head">
+    <span class="badge">FAQ</span>
+    <h2>Common Questions</h2>
+  </div>
+
+  <div class="narrow">
+    <div class="info-box" style="text-align: left;">
+      <strong>Q: How is this different from a credit repair company?</strong>
+      <p style="margin: 10px 0 0;">We're not a credit repair company. We don't take over your accounts, file disputes on your behalf for a monthly fee, or make promises we can't keep. We teach you what to do — you stay in control the entire time. Everything we do, you can do yourself; we're just here to help you do it right.</p>
+    </div>
+
+    <div class="info-box" style="text-align: left; margin-top: 20px;">
+      <strong>Q: Do you guarantee results?</strong>
+      <p style="margin: 10px 0 0;">No — and anyone who does is misleading you. Federal law (the Credit Repair Organizations Act) prohibits guarantees of credit outcomes. What we can promise is honest guidance, accurate information, and strategies that have worked for real people.</p>
+    </div>
+
+    <div class="info-box" style="text-align: left; margin-top: 20px;">
+      <strong>Q: What if I need help but can't afford a consultation?</strong>
+      <p style="margin: 10px 0 0;">Start with the free <a href="toolkit.html">Toolkit</a> and <a href="learn.html">Learn</a> sections — everything there is genuinely free and no email is required. The free 15-minute intro call is also open to anyone.</p>
+    </div>
+
+    <div class="info-box" style="text-align: left; margin-top: 20px;">
+      <strong>Q: How do I book?</strong>
+      <p style="margin: 10px 0 0;">Head to the <a href="contact.html">Contact page</a> and send a message. We'll follow up within one business day to schedule.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <h2>Not sure which option is right for you?</h2>
+  <p>Start with a free intro call. Fifteen minutes, zero pressure — we'll figure it out together.</p>
+  <a href="contact.html" class="btn">Book Your Free Call</a>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h4>CreditPathPros</h4>
+      <p>Free tools and honest guidance to help you take control of your credit — the right way.</p>
+    </div>
+    <div><h4>Site</h4><ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="toolkit.html">Toolkit</a></li>
+      <li><a href="learn.html">Learn</a></li>
+      <li><a href="services.html">Services</a></li>
+    </ul></div>
+    <div><h4>Company</h4><ul>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul></div>
+    <div><h4>Contact</h4><ul>
+      <li><a href="mailto:info@creditpathpros.com">info@creditpathpros.com</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div>© <span id="year"></span> CreditPathPros. All rights reserved.</div>
+    <div class="footer-legal"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a></div>
+  </div>
+</footer>
+
+<button class="btn install-btn" id="installBtn">📲 Install App</button>
+<script src="js/main.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

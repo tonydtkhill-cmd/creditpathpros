@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us — CreditPathPros</title>
+<meta name="description" content="Have a credit question or need one-on-one help? Contact CreditPathPros — we usually reply within one business day.">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f2c5c">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brand"><img src="icon.svg" alt="">CreditPathPros</a>
+    <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="toolkit.html">Toolkit</a></li>
+      <li><a href="learn.html">Learn</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" style="padding: 60px 20px;">
+  <div class="hero-inner">
+    <span class="badge" style="background: rgba(255,255,255,0.15); color: white;">Contact Us</span>
+    <h1>We're here to help.</h1>
+    <p>Send us a message and we'll usually get back to you within one business day.</p>
+  </div>
+</section>
+
+<section class="section narrow">
+  <div class="grid cols-2">
+    <div>
+      <h2>Send a message</h2>
+      <p class="subtitle" style="margin-bottom: 20px;">Tell us what's going on and we'll point you in the right direction.</p>
+
+      <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact">
+        <p style="display:none;"><label>Don't fill this out: <input name="bot-field"></label></p>
+
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone (optional)</label>
+          <input type="tel" id="phone" name="phone">
+        </div>
+        <div class="form-group">
+          <label for="topic">What do you need help with?</label>
+          <select id="topic" name="topic">
+            <option value="">Choose one...</option>
+            <option>Disputing an error on my credit report</option>
+            <option>Understanding my credit score</option>
+            <option>Rebuilding after bankruptcy or collections</option>
+            <option>Identity theft or fraud</option>
+            <option>Which credit card to apply for</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">Your Message</label>
+          <textarea id="message" name="message" required placeholder="Tell us a bit about your situation..."></textarea>
+        </div>
+        <button type="submit" class="btn">Send Message</button>
+      </form>
+    </div>
+
+    <div>
+      <h2>Other ways to reach us</h2>
+      <div class="card">
+        <div class="icon">✉️</div>
+        <h3>Email</h3>
+        <p>Prefer to write directly?</p>
+        <p><a href="mailto:info@creditpathpros.com"><strong>info@creditpathpros.com</strong></a></p>
+      </div>
+      <div class="card mt-20">
+        <div class="icon">⏱️</div>
+        <h3>Response Time</h3>
+        <p>We reply to most messages within <strong>one business day</strong>. Complicated situations may take a little longer — we'd rather give a thoughtful answer than a rushed one.</p>
+      </div>
+      <div class="info-box">
+        <strong>Please don't send:</strong> Full Social Security numbers, account passwords, or copies of your credit report in the first message. If we need those to help, we'll set up a secure way to share them.
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h4>CreditPathPros</h4>
+      <p>Free tools and honest guidance to help you take control of your credit — the right way.</p>
+    </div>
+    <div>
+      <h4>Site</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="toolkit.html">Toolkit</a></li>
+        <li><a href="learn.html">Learn</a></li>
+        <li><a href="services.html">Services</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:info@creditpathpros.com">info@creditpathpros.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© <span id="year"></span> CreditPathPros. All rights reserved.</div>
+    <div class="footer-legal">
+      <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<button class="btn install-btn" id="installBtn">📲 Install App</button>
+<script src="js/main.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

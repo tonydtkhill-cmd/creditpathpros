@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Credit Toolkit — CreditPathPros</title>
+<meta name="description" content="Free interactive credit tools: score simulator, utilization calculator, and dispute letter generator. No signup required.">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f2c5c">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  /* Toolkit-specific styles */
+  .tool-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 8px rgba(15, 44, 92, 0.06);
+  }
+  .tool-card h3 {
+    color: var(--navy);
+    margin-top: 0;
+    font-size: 1.3rem;
+  }
+  .tool-card .tool-desc {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+  }
+  .result-box {
+    background: #f4f9ff;
+    border-left: 4px solid var(--emerald);
+    padding: 15px 20px;
+    border-radius: 6px;
+    margin-top: 20px;
+    display: none;
+  }
+  .result-box.show { display: block; }
+  .result-box strong { color: var(--navy); }
+  .score-display {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--emerald);
+    margin: 10px 0;
+  }
+  .letter-output {
+    background: #fafafa;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+    margin-top: 15px;
+    white-space: pre-wrap;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    max-height: 400px;
+    overflow-y: auto;
+    display: none;
+  }
+  .letter-output.show { display: block; }
+  .btn-secondary {
+    background: white;
+    color: var(--navy);
+    border: 2px solid var(--navy);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.95rem;
+    margin-left: 10px;
+  }
+  .btn-secondary:hover { background: var(--navy); color: white; }
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+  }
+  @media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brand"><img src="icon.svg" alt="">CreditPathPros</a>
+    <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="toolkit.html">Toolkit</a></li>
+      <li><a href="learn.html">Learn</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" style="padding: 60px 20px;">
+  <div class="hero-inner">
+    <span class="badge" style="background: rgba(255,255,255,0.15); color: white;">Free Toolkit</span>
+    <h1>Interactive tools to work on your credit.</h1>
+    <p>No signup. No email required. Nothing gets saved or sent anywhere. Use them as often as you like.</p>
+  </div>
+</section>
+
+<section class="section narrow">
+
+  <!-- TOOL 1: SCORE SIMULATOR -->
+  <div class="tool-card">
+    <span class="badge">Tool 1</span>
+    <h3>Credit Score Simulator</h3>
+    <p class="tool-desc">Estimate how a change to your credit file might affect your score. This is a rough directional estimate — not an exact prediction — but it's useful for planning.</p>
+
+    <div class="form-group">
+      <label for="currentScore">Current Credit Score</label>
+      <input type="number" id="currentScore" min="300" max="850" placeholder="e.g., 680">
+    </div>
+
+    <div class="form-group">
+      <label for="scenarioType">What change are you considering?</label>
+      <select id="scenarioType">
+        <option value="">Choose a scenario...</option>
+        <option value="payoff">Pay off a credit card (currently maxed)</option>
+        <option value="reduceUtil">Reduce utilization from 50% to under 10%</option>
+        <option value="newCard">Open a new credit card</option>
+        <option value="lateRemoved">Remove a 30-day late payment</option>
+        <option value="collectionRemoved">Remove a collection account</option>
+        <option value="hardInquiry">Add a new hard inquiry</option>
+        <option value="closeCard">Close an old credit card</option>
+      </select>
+    </div>
+
+    <button class="btn" onclick="simulateScore()">Simulate Impact</button>
+
+    <div class="result-box" id="scoreResult">
+      <strong>Estimated new score:</strong>
+      <div class="score-display" id="newScoreDisplay">—</div>
+      <div id="scoreExplanation"></div>
+    </div>
+  </div>
+
+  <!-- TOOL 2: UTILIZATION CALCULATOR -->
+  <div class="tool-card">
+    <span class="badge">Tool 2</span>
+    <h3>Credit Utilization Calculator</h3>
+    <p class="tool-desc">Utilization is one of the biggest factors in your credit score. Enter your card balances and limits to see where you stand — and how much you'd need to pay down to hit ideal levels.</p>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="totalBalance">Total Credit Card Balances ($)</label>
+        <input type="number" id="totalBalance" min="0" placeholder="e.g., 3500">
+      </div>
+      <div class="form-group">
+        <label for="totalLimit">Total Credit Limits ($)</label>
+        <input type="number" id="totalLimit" min="0" placeholder="e.g., 10000">
+      </div>
+    </div>
+
+    <button class="btn" onclick="calculateUtilization()">Calculate</button>
+
+    <div class="result-box" id="utilResult">
+      <strong>Your current utilization:</strong>
+      <div class="score-display" id="utilDisplay">—</div>
+      <div id="utilExplanation"></div>
+      <div id="utilTarget" style="margin-top: 15px;"></div>
+    </div>
+  </div>
+
+  <!-- TOOL 3: DISPUTE LETTER GENERATOR -->
+  <div class="tool-card">
+    <span class="badge">Tool 3</span>
+    <h3>Dispute Letter Generator</h3>
+    <p class="tool-desc">Generates a formatted dispute letter based on your specific situation. Copy it, personalize it, and send to the credit bureau — or use it as a starting point for your online dispute.</p>
+
+    <div class="form-group">
+      <label for="yourName">Your Full Name</label>
+      <input type="text" id="yourName" placeholder="Jane Doe">
+    </div>
+    <div class="form-group">
+      <label for="yourAddress">Your Address</label>
+      <input type="text" id="yourAddress" placeholder="123 Main St, City, State 12345">
+    </div>
+    <div class="form-group">
+      <label for="bureau">Credit Bureau</label>
+      <select id="bureau">
+        <option value="">Choose bureau...</option>
+        <option value="Experian|P.O. Box 4500, Allen, TX 75013">Experian</option>
+        <option value="Equifax|P.O. Box 740256, Atlanta, GA 30374">Equifax</option>
+        <option value="TransUnion|P.O. Box 2000, Chester, PA 19016">TransUnion</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="disputeType">What are you disputing?</label>
+      <select id="disputeType">
+        <option value="">Choose type...</option>
+        <option value="not_mine">This account is not mine</option>
+        <option value="paid">Account is paid but shows as unpaid</option>
+        <option value="incorrect_balance">Balance is incorrect</option>
+        <option value="incorrect_late">Late payment is incorrect</option>
+        <option value="duplicate">Duplicate account</option>
+        <option value="outdated">Account is too old to be on report (7+ years)</option>
+        <option value="identity_theft">Fraudulent account (identity theft)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="accountName">Account Name / Creditor</label>
+      <input type="text" id="accountName" placeholder="e.g., Capital One">
+    </div>
+    <div class="form-group">
+      <label for="accountNumber">Account Number (last 4 digits only)</label>
+      <input type="text" id="accountNumber" maxlength="4" placeholder="1234">
+    </div>
+
+    <button class="btn" onclick="generateLetter()">Generate Letter</button>
+    <button class="btn-secondary" onclick="copyLetter()" id="copyBtn" style="display:none;">📋 Copy to Clipboard</button>
+
+    <div class="letter-output" id="letterOutput"></div>
+  </div>
+
+  <!-- BUREAU CONTACT REFERENCE -->
+  <div class="tool-card">
+    <span class="badge">Reference</span>
+    <h3>Credit Bureau Direct Contacts</h3>
+    <p class="tool-desc">You have the legal right to dispute directly with each bureau — for free. Here's how to reach all three.</p>
+
+    <div class="grid cols-2" style="margin-top: 20px;">
+      <div>
+        <h4 style="color: var(--navy); margin-bottom: 8px;">Experian</h4>
+        <p style="margin: 4px 0;"><strong>Online:</strong> <a href="https://www.experian.com/disputes" target="_blank" rel="noopener">experian.com/disputes</a></p>
+        <p style="margin: 4px 0;"><strong>Phone:</strong> 888-397-3742</p>
+        <p style="margin: 4px 0;"><strong>Mail:</strong> P.O. Box 4500, Allen, TX 75013</p>
+      </div>
+      <div>
+        <h4 style="color: var(--navy); margin-bottom: 8px;">Equifax</h4>
+        <p style="margin: 4px 0;"><strong>Online:</strong> <a href="https://www.equifax.com/personal/credit-report-services/credit-dispute/" target="_blank" rel="noopener">equifax.com</a></p>
+        <p style="margin: 4px 0;"><strong>Phone:</strong> 866-349-5191</p>
+        <p style="margin: 4px 0;"><strong>Mail:</strong> P.O. Box 740256, Atlanta, GA 30374</p>
+      </div>
+      <div>
+        <h4 style="color: var(--navy); margin-bottom: 8px;">TransUnion</h4>
+        <p style="margin: 4px 0;"><strong>Online:</strong> <a href="https://www.transunion.com/credit-disputes/dispute-your-credit" target="_blank" rel="noopener">transunion.com</a></p>
+        <p style="margin: 4px 0;"><strong>Phone:</strong> 800-916-8800</p>
+        <p style="margin: 4px 0;"><strong>Mail:</strong> P.O. Box 2000, Chester, PA 19016</p>
+      </div>
+      <div>
+        <h4 style="color: var(--navy); margin-bottom: 8px;">Free Reports</h4>
+        <p style="margin: 4px 0;"><strong>All three bureaus:</strong></p>
+        <p style="margin: 4px 0;"><a href="https://www.annualcreditreport.com" target="_blank" rel="noopener">annualcreditreport.com</a></p>
+        <p style="margin: 4px 0; color: var(--text-muted); font-size: 0.9rem;">Free every week, by federal law.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <strong>Need one-on-one help using any of these tools?</strong> <a href="services.html">Book a consultation</a> — we'll walk through your specific situation together.
+  </div>
+
+</section>
+
+<section class="cta-band">
+  <h2>Ready for personalized help?</h2>
+  <p>Free tools are great — but nothing beats a real conversation about your specific situation.</p>
+  <a href="services.html" class="btn">See Consultation Options</a>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h4>CreditPathPros</h4>
+      <p>Free tools and honest guidance to help you take control of your credit — the right way.</p>
+    </div>
+    <div><h4>Site</h4><ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="toolkit.html">Toolkit</a></li>
+      <li><a href="learn.html">Learn</a></li>
+      <li><a href="services.html">Services</a></li>
+    </ul></div>
+    <div><h4>Company</h4><ul>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul></div>
+    <div><h4>Contact</h4><ul>
+      <li><a href="mailto:info@creditpathpros.com">info@creditpathpros.com</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div>© <span id="year"></span> CreditPathPros. All rights reserved.</div>
+    <div class="footer-legal"><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a></div>
+  </div>
+</footer>
+
+<button class="btn install-btn" id="installBtn">📲 Install App</button>
+
+<script src="js/main.js"></script>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// TOOL 1: Score Simulator
+function simulateScore() {
+  const current = parseInt(document.getElementById('currentScore').value);
+  const scenario = document.getElementById('scenarioType').value;
+  const box = document.getElementById('scoreResult');
+  const display = document.getElementById('newScoreDisplay');
+  const explanation = document.getElementById('scoreExplanation');
+
+  if (!current || current < 300 || current > 850) {
+    alert('Please enter a valid credit score between 300 and 850.');
+    return;
+  }
+  if (!scenario) {
+    alert('Please select a scenario.');
+    return;
+  }
+
+  let change = 0;
+  let explain = '';
+
+  switch (scenario) {
+    case 'payoff':
+      change = 40; explain = 'Paying off a maxed-out card can dramatically drop your utilization — one of the biggest factors in your score. Expect a jump within 30–45 days after the balance reports.';
+      break;
+    case 'reduceUtil':
+      change = 30; explain = 'Dropping utilization from 50% to under 10% is one of the fastest score boosts available. Time the paydown before your statement closing date for maximum effect.';
+      break;
+    case 'newCard':
+      change = -10; explain = 'Opening a new card triggers a hard inquiry (−3 to −5 points) and drops your average account age. But if it lowers your overall utilization, the net effect can turn positive within a few months.';
+      break;
+    case 'lateRemoved':
+      change = 35; explain = 'Late payments hit your score hard — removing one via dispute or goodwill request can produce a significant recovery, especially if it was recent.';
+      break;
+    case 'collectionRemoved':
+      change = 50; explain = 'Collections are one of the most damaging items on a credit report. Removing a valid collection through a pay-for-delete agreement or successful dispute can produce a major score jump.';
+      break;
+    case 'hardInquiry':
+      change = -5; explain = 'A single hard inquiry usually costs 3–5 points and stays on your report for 24 months, though its impact fades quickly.';
+      break;
+    case 'closeCard':
+      change = -15; explain = 'Closing an old card can hurt in two ways: it drops your total available credit (raising utilization) and eventually reduces your average account age. Think twice before closing an old, no-annual-fee card.';
+      break;
+  }
+
+  const newScore = Math.max(300, Math.min(850, current + change));
+  display.textContent = newScore + ' (' + (change > 0 ? '+' : '') + change + ')';
+  explanation.textContent = explain;
+  box.classList.add('show');
+}
+
+// TOOL 2: Utilization Calculator
+function calculateUtilization() {
+  const bal = parseFloat(document.getElementById('totalBalance').value);
+  const lim = parseFloat(document.getElementById('totalLimit').value);
+  const box = document.getElementById('utilResult');
+  const display = document.getElementById('utilDisplay');
+  const explanation = document.getElementById('utilExplanation');
+  const target = document.getElementById('utilTarget');
+
+  if (isNaN(bal) || isNaN(lim) || lim <= 0) {
+    alert('Please enter valid balance and limit amounts.');
+    return;
+  }
+
+  const util = (bal / lim) * 100;
+  display.textContent = util.toFixed(1) + '%';
+
+  let msg = '';
+  if (util === 0) msg = '<strong>Excellent.</strong> Zero utilization is great, but reporting at least a small balance (1–9%) each month before paying off can actually score slightly higher than 0%.';
+  else if (util < 10) msg = '<strong>Excellent.</strong> Under 10% is the ideal range for maximizing your score.';
+  else if (util < 30) msg = '<strong>Good.</strong> Under 30% is generally considered healthy, though under 10% is optimal.';
+  else if (util < 50) msg = '<strong>Fair.</strong> You\'re losing score points here. Aim to bring this under 30%, ideally under 10%.';
+  else if (util < 80) msg = '<strong>High.</strong> This is significantly hurting your score. Prioritize paying down balances.';
+  else msg = '<strong>Very high.</strong> This is severely damaging your score. Utilization this high can also trigger balance reductions or account closures by issuers.';
+  explanation.innerHTML = msg;
+
+  const target10 = Math.max(0, bal - (lim * 0.10));
+  const target30 = Math.max(0, bal - (lim * 0.30));
+  target.innerHTML = '<strong>To hit 30% utilization:</strong> pay down $' + target30.toFixed(2) + '<br><strong>To hit under 10% utilization:</strong> pay down $' + target10.toFixed(2);
+
+  box.classList.add('show');
+}
+
+// TOOL 3: Dispute Letter Generator
+function generateLetter() {
+  const name = document.getElementById('yourName').value.trim();
+  const addr = document.getElementById('yourAddress').value.trim();
+  const bureauVal = document.getElementById('bureau').value;
+  const disputeType = document.getElementById('disputeType').value;
+  const accName = document.getElementById('accountName').value.trim();
+  const accNum = document.getElementById('accountNumber').value.trim();
+
+  if (!name || !addr || !bureauVal || !disputeType || !accName || !accNum) {
+    alert('Please fill in all fields.');
+    return;
+  }
+
+  const [bureauName, bureauAddr] = bureauVal.split('|');
+  const today = new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+
+  const disputeReasons = {
+    not_mine: 'The account listed above does not belong to me. I have never applied for, opened, or authorized this account. Please investigate and remove this inaccurate information from my credit file.',
+    paid: 'The account listed above has been paid in full, but continues to report as unpaid on my credit report. Please investigate this discrepancy and update the account status to reflect the correct information.',
+    incorrect_balance: 'The balance reported on the account listed above is inaccurate. Please investigate and update this information to reflect the correct balance.',
+    incorrect_late: 'A late payment reported on the account above is inaccurate. My payment history for this account does not include the late payment as reported. Please investigate and remove the inaccurate late payment notation.',
+    duplicate: 'The account listed above appears more than once on my credit report. This duplicate entry is inflating my credit obligations. Please investigate and remove the duplicate.',
+    outdated: 'The account listed above is more than 7 years old and should no longer appear on my credit report per the Fair Credit Reporting Act. Please remove this outdated information.',
+    identity_theft: 'The account listed above is the result of identity theft. I did not open or authorize this account. Please investigate, remove this fraudulent account, and block any related inaccurate information under FCRA §605B.'
+  };
+
+  const letter = `${name}
+${addr}
+
+${today}
+
+${bureauName}
+${bureauAddr}
+
+Re: Dispute of Inaccurate Information
+
+To Whom It May Concern:
+
+I am writing to dispute the following item on my credit report:
+
+  Account Name: ${accName}
+  Account Number (last 4): xxxx-${accNum}
+
+${disputeReasons[disputeType]}
+
+Under the Fair Credit Reporting Act (15 U.S.C. § 1681i), you are required to investigate this dispute within 30 days of receipt. Please provide me with written confirmation of your investigation results, along with an updated copy of my credit report showing the corrections.
+
+If you have any questions or require additional documentation, please contact me at the address above.
+
+Thank you for your prompt attention to this matter.
+
+Sincerely,
+
+
+
+${name}
+
+Enclosures: (Attach copy of ID and any supporting documents)`;
+
+  const output = document.getElementById('letterOutput');
+  output.textContent = letter;
+  output.classList.add('show');
+  document.getElementById('copyBtn').style.display = 'inline-block';
+}
+
+function copyLetter() {
+  const text = document.getElementById('letterOutput').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copyBtn');
+    const orig = btn.textContent;
+    btn.textContent = '✓ Copied!';
+    setTimeout(() => btn.textContent = orig, 2000);
+  });
+}
+</script>
+</body>
+</html>

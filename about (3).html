@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — CreditPathPros</title>
+<meta name="description" content="Why we built CreditPathPros — free credit education and honest tools for people rebuilding their credit.">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f2c5c">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="nav-wrap">
+    <a href="index.html" class="brand"><img src="icon.svg" alt="">CreditPathPros</a>
+    <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="toolkit.html">Toolkit</a></li>
+      <li><a href="learn.html">Learn</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" style="padding: 60px 20px;">
+  <div class="hero-inner">
+    <span class="badge" style="background: rgba(255,255,255,0.15); color: white;">About Us</span>
+    <h1>Credit help that treats you like an adult.</h1>
+    <p>No hype. No 90-day miracle promises. Just clear tools and straight answers.</p>
+  </div>
+</section>
+
+<section class="section narrow">
+  <h2>Why we exist</h2>
+  <p>Millions of Americans carry credit report errors, mystery collections, and identity-theft fallout that quietly costs them jobs, apartments, and thousands in extra interest. The traditional "credit repair" industry saw that pain and built a business model around it — often charging $500 to $5,000 for the exact same disputes you can legally file yourself for free.</p>
+  <p>CreditPathPros exists to level the playing field. Everything we know about disputing errors, reading credit reports, choosing rebuild cards, and understanding your rights under the Fair Credit Reporting Act (FCRA) is <strong>free on this site</strong>, forever.</p>
+
+  <h2 class="mt-40">What we believe</h2>
+  <ul>
+    <li><strong>Information should be free.</strong> Charging people for their own legal rights is predatory.</li>
+    <li><strong>Nobody can promise a score.</strong> Anyone who does is either lying or breaking the law.</li>
+    <li><strong>Rebuilding beats erasing.</strong> Real, lasting credit health comes from good habits — not tricks.</li>
+    <li><strong>Plain English wins.</strong> The credit system uses jargon to keep people confused. We won't.</li>
+  </ul>
+
+  <h2 class="mt-40">How we help</h2>
+  <div class="grid cols-2 mt-20">
+    <div class="card">
+      <h3>Free self-service tools</h3>
+      <p>Dispute forms, curated card lists, and step-by-step guides you can use on your own — no signup, no upsell.</p>
+      <a href="toolkit.html" class="arrow">Open toolkit →</a>
+    </div>
+    <div class="card">
+      <h3>One-on-one help when you need it</h3>
+      <p>Complicated situation? Identity theft? Not sure where to start? Reach out and we'll walk you through your options.</p>
+      <a href="contact.html" class="arrow">Contact us →</a>
+    </div>
+  </div>
+
+  <div class="warning-box mt-40">
+    <strong>What we're not:</strong> We're not a law firm. We're not a licensed credit repair organization under CROA. We don't buy or sell your data. We don't take payment before helping. If your situation requires legal action, we'll tell you honestly and point you toward a consumer protection attorney.
+  </div>
+
+  <div class="text-center mt-40">
+    <a href="contact.html" class="btn">Have a Question? Contact Us</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h4>CreditPathPros</h4>
+      <p>Free tools and honest guidance to help you take control of your credit — the right way.</p>
+    </div>
+    <div>
+      <h4>Site</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="toolkit.html">Toolkit</a></li>
+        <li><a href="learn.html">Learn</a></li>
+        <li><a href="services.html">Services</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:info@creditpathpros.com">info@creditpathpros.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© <span id="year"></span> CreditPathPros. All rights reserved.</div>
+    <div class="footer-legal">
+      <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<button class="btn install-btn" id="installBtn">📲 Install App</button>
+<script src="js/main.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

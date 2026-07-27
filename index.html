@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CreditPathPros — Credit Repair & Rebuild Toolkit</title>
+
+<!-- PWA -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f2c5c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CreditPath">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+
+<meta name="description" content="Dispute inaccurate credit items, learn about prescreen offers, and rebuild credit with the right cards.">
+
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 0; background: #f4f6fa; color: #1a2233;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  header {
+    background: linear-gradient(135deg, #0f2c5c, #10b981);
+    color: white; padding: 24px 20px; text-align: center;
+    padding-top: calc(24px + env(safe-area-inset-top));
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.6rem; }
+  header p { margin: 0; opacity: 0.9; font-size: 0.95rem; }
+  nav {
+    background: white; display: flex; flex-wrap: wrap;
+    border-bottom: 1px solid #e2e8f0; position: sticky; top: 0; z-index: 10;
+  }
+  nav button {
+    flex: 1; min-width: 140px; padding: 14px 10px; background: none;
+    border: none; cursor: pointer; font-size: 0.95rem; font-weight: 600;
+    color: #475569; border-bottom: 3px solid transparent;
+  }
+  nav button.active { color: #0f2c5c; border-bottom-color: #10b981; }
+  nav button:hover { background: #f8fafc; }
+  main { max-width: 1000px; margin: 0 auto; padding: 24px 20px; }
+  .tab { display: none; }
+  .tab.active { display: block; }
+  .card {
+    background: white; border-radius: 10px; padding: 20px;
+    margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+  }
+  h2 { margin-top: 0; color: #0f2c5c; }
+  h3 { color: #334155; margin-bottom: 8px; }
+  label { display: block; font-size: 0.85rem; font-weight: 600; color: #475569; margin-top: 10px; }
+  input[type="text"], textarea {
+    width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1;
+    border-radius: 6px; font-size: 0.95rem; font-family: inherit;
+  }
+  input[type="text"]:focus, textarea:focus { outline: 2px solid #10b981; border-color: transparent; }
+  .creditor-block {
+    border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px;
+    margin-bottom: 14px; background: #fafbfc;
+  }
+  .creditor-block h4 { margin: 0 0 10px; color: #0f2c5c; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .checkboxes {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 6px; margin-top: 10px;
+  }
+  .checkboxes label {
+    display: flex; align-items: center; gap: 6px; font-weight: 400;
+    font-size: 0.9rem; margin: 0; cursor: pointer;
+  }
+  .btn {
+    background: #10b981; color: white; border: none; padding: 10px 18px;
+    border-radius: 6px; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+    margin-right: 8px; margin-top: 10px;
+  }
+  .btn:hover { background: #059669; }
+  .btn.secondary { background: #64748b; }
+  .btn.secondary:hover { background: #475569; }
+  .btn.danger { background: #dc2626; }
+  .btn.install {
+    background: #0f2c5c; position: fixed; bottom: 20px; right: 20px;
+    z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.2); display: none;
+  }
+  .btn.install.show { display: inline-block; }
+  ul.card-list { list-style: none; padding: 0; }
+  ul.card-list li {
+    padding: 10px 12px; background: #f8fafc; border-left: 3px solid #10b981;
+    margin-bottom: 6px; border-radius: 4px;
+  }
+  .search {
+    width: 100%; padding: 10px; border: 1px solid #cbd5e1;
+    border-radius: 6px; margin-bottom: 12px; font-size: 0.95rem;
+  }
+  .info-box {
+    background: #ecfdf5; border-left: 4px solid #10b981;
+    padding: 12px 14px; border-radius: 4px; margin: 10px 0;
+  }
+  .warning-box {
+    background: #fef3c7; border-left: 4px solid #f59e0b;
+    padding: 12px 14px; border-radius: 4px; margin: 10px 0;
+  }
+  @media (max-width: 640px) {
+    .grid-3 { grid-template-columns: 1fr; }
+    header h1 { font-size: 1.3rem; }
+  }
+  @media print {
+    nav, header, .btn, .no-print { display: none !important; }
+    .tab { display: block !important; }
+    .tab:not(#dispute) { display: none !important; }
+    body { background: white; }
+    .card { box-shadow: none; border: 1px solid #ccc; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>CreditPathPros</h1>
+  <p>Dispute inaccurate items • Learn about prescreen offers • Rebuild with the right cards</p>
+</header>
+
+<nav>
+  <button class="tab-btn active" data-tab="dispute">📝 Dispute Form</button>
+  <button class="tab-btn" data-tab="prescreen">📬 Prescreen Offers</button>
+  <button class="tab-btn" data-tab="cards">💳 Credit Union Cards</button>
+  <button class="tab-btn" data-tab="authuser">👥 Authorized User</button>
+</nav>
+
+<main>
+
+<section class="tab active" id="dispute">
+  <div class="card">
+    <h2>Investigation Dispute Form</h2>
+    <p>Credit inquiries and accounts not authorized by me are listed below. These are the result of fraudulent activity and inaccurate information which the credit reporting agencies or creditors cannot verify. Please delete all unverifiable information, duplicate accounts, any item 7 years old, and any inquiry 2 months prior to its 2-year birthday.</p>
+
+    <h3>Your Information</h3>
+    <div class="grid-3">
+      <div><label>Full Name</label><input type="text" id="fullName"></div>
+      <div><label>SSN (last 4)</label><input type="text" id="ssn" maxlength="4"></div>
+      <div><label>Date of Birth</label><input type="text" id="dob"></div>
+    </div>
+    <label>Current Address</label>
+    <input type="text" id="address">
+
+    <h3 style="margin-top:20px;">Unauthorized Inquiries</h3>
+    <textarea id="inquiries" rows="4" placeholder="List each unauthorized inquiry (creditor name, date)..."></textarea>
+  </div>
+
+  <div class="card">
+    <h2>Disputed Accounts</h2>
+    <div id="creditorContainer"></div>
+    <button class="btn secondary no-print" onclick="addCreditor()">+ Add Another Creditor</button>
+  </div>
+
+  <div class="card">
+    <h3>Required ID Documents (attach copies)</h3>
+    <div class="info-box">
+      <strong>One ID document:</strong> Driver's license, SS card, pay stub, W2, 1099, court name-change docs, birth certificate, passport, marriage certificate, divorce decree, state ID, or military ID.
+    </div>
+    <div class="info-box">
+      <strong>One address document:</strong> Driver's license, utility bill, cell phone bill, pay stub, W2, 1099, rental lease/deed, mortgage statement, bank statement, or state ID.
+    </div>
+  </div>
+
+  <div class="no-print" style="text-align:center; margin: 20px 0;">
+    <button class="btn" onclick="window.print()">🖨️ Print / Save as PDF</button>
+    <button class="btn secondary" onclick="saveForm()">💾 Save Draft</button>
+    <button class="btn secondary" onclick="loadForm()">📂 Load Draft</button>
+    <button class="btn danger" onclick="clearForm()">🗑️ Clear</button>
+  </div>
+</section>
+
+<section class="tab" id="prescreen">
+  <div class="card">
+    <h2>Prescreened Credit Card Offers</h2>
+    <p>Prescreened offers (opt-in) are lists creditors use to make <strong>firm offers</strong> of credit or insurance to you.</p>
+
+    <div class="info-box">
+      <strong>Firm offer:</strong> Must be honored if you accept — although the creditor may review your credit after you apply to confirm you still meet the prescreen criteria.
+    </div>
+
+    <h3>Why opt in?</h3>
+    <ul>
+      <li>Access to product choices, better rates, and better terms than general market offers</li>
+      <li>Prescreened inquiries appear as <strong>soft inquiries</strong> — they do NOT hurt your credit score</li>
+      <li>Useful for people with bad or fair credit trying to rebuild</li>
+    </ul>
+
+    <h3>Opt-In Resources</h3>
+    <ul>
+      <li><strong>OptOutPrescreen.com</strong> — the official site to opt in (or out) for all three bureaus</li>
+      <li>Call <strong>1-888-5-OPT-OUT</strong> (1-888-567-8688)</li>
+    </ul>
+
+    <div class="warning-box">
+      Once opted in, expect mail offers within a few weeks. Compare APR, fees, and rewards before applying.
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="cards">
+  <div class="card">
+    <h2>15 Credit Union Cards Almost Anyone Can Get</h2>
+    <input type="text" class="search" id="cardSearch" placeholder="🔍 Search cards...">
+    <ul class="card-list" id="cardList"></ul>
+    <div class="info-box">
+      Most credit unions require membership first — usually a small deposit ($5–$25) into a savings account. Many have open eligibility through an associated nonprofit.
+    </div>
+  </div>
+</section>
+
+<section class="tab" id="authuser">
+  <div class="card">
+    <h2>Which Credit Cards Help Authorized Users Build Credit?</h2>
+    <p>For the authorized user (AU) strategy to work, the account has to actually appear on the AU's credit reports. Two factors decide this:</p>
+
+    <h3>1. The Issuer's Policy</h3>
+    <p>All major issuers report AU activity to Equifax, Experian, and TransUnion — but many won't report if:</p>
+    <ul>
+      <li>The primary account has negative information</li>
+      <li>The AU is under a certain age</li>
+    </ul>
+
+    <h3>2. The Credit Bureau's Policy</h3>
+    <p>Even when the issuer reports the AU, the bureau may exclude it based on similar criteria (negative info or AU's age).</p>
+
+    <h3>Why isn't the account showing up?</h3>
+    <ul>
+      <li><strong>Issuer doesn't report AU activity at all.</strong> Rare, but it happens — not mandatory.</li>
+      <li><strong>Missing required info.</strong> Under the National Consumer Assistance Plan, lenders must report the AU's date of birth. AmEx, for example, closes an added card if DOB/SSN isn't provided within 60 days.</li>
+      <li><strong>Account closed by the issuer.</strong> Issuers can close AU accounts for suspected fraud or lack of AU consent.</li>
+    </ul>
+
+    <div class="warning-box">
+      <strong>Before adding someone as an AU:</strong> Confirm the primary account is in good standing, the issuer reports AU activity, and you provide the AU's full info (name, DOB, SSN if required).
+    </div>
+
+    <h3>Quick Checklist</h3>
+    <ul>
+      <li>✅ Primary account has perfect payment history</li>
+      <li>✅ Low utilization (under 30%, ideally under 10%)</li>
+      <li>✅ Long account age</li>
+      <li>✅ Issuer confirms AU reporting to all 3 bureaus</li>
+      <li>✅ AU meets any age minimum</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<button class="btn install" id="installBtn">📲 Install App</button>
+
+<script>
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+const REASONS = [
+  "Not my Account", "Never Paid Late", "In Bankruptcy", "Incorrect Amount",
+  "Incorrect Account No#", "Paid in Full", "Wrong Date", "No Company Name",
+  "Paid Before Collection/Charge Off", "Opened without my authorization"
+];
+
+let creditorCount = 0;
+
+function addCreditor() {
+  creditorCount++;
+  const container = document.getElementById('creditorContainer');
+  const block = document.createElement('div');
+  block.className = 'creditor-block';
+  block.innerHTML = `
+    <h4>Creditor #${creditorCount}
+      <button class="btn danger no-print" style="float:right;padding:4px 10px;font-size:0.8rem;" onclick="this.closest('.creditor-block').remove()">Remove</button>
+    </h4>
+    <label>Creditor Name</label>
+    <input type="text" data-field="creditor">
+    <div class="grid-3">
+      <div><label>Equifax Acct #</label><input type="text" data-field="equifax"></div>
+      <div><label>TransUnion Acct #</label><input type="text" data-field="transunion"></div>
+      <div><label>Experian Acct #</label><input type="text" data-field="experian"></div>
+    </div>
+    <label>Dispute Reason(s)</label>
+    <div class="checkboxes">
+      ${REASONS.map(r => `<label><input type="checkbox" data-reason="${r}"> ${r}</label>`).join('')}
+    </div>
+  `;
+  container.appendChild(block);
+}
+
+for (let i = 0; i < 3; i++) addCreditor();
+
+const CARDS = [
+  "Visa Platinum card — Vision Financial Federal Credit Union",
+  "People's Trust FCU Visa card",
+  "Visa Platinum card — Unify Federal Credit Union",
+  "Visa Signature card — Signature Federal Credit Union",
+  "Kinecta MyPerks Mastercard",
+  "Max Rewards Visa Signature card — Lake Michigan Federal Credit Union",
+  "Odyssey Rewards World Elite Mastercard",
+  "Summit Ultimate Cash Perks card",
+  "Bellco Visa Platinum Colorado Rewards credit card",
+  "Premier Rewards American Express card — Chevron Federal Credit Union",
+  "Consumers Credit Union Visa Signature Rewards card",
+  "Affinity Cash Rewards Visa Signature credit card",
+  "GTE Financial Go Premier credit card",
+  "TFCU Secured credit card",
+  "Premier America Credit Union Standard Mastercard"
+];
+
+function renderCards(filter = '') {
+  const list = document.getElementById('cardList');
+  const f = filter.toLowerCase();
+  list.innerHTML = CARDS
+    .filter(c => c.toLowerCase().includes(f))
+    .map(c => `<li>${c}</li>`)
+    .join('') || '<li>No matches</li>';
+}
+renderCards();
+document.getElementById('cardSearch').addEventListener('input', e => renderCards(e.target.value));
+
+function saveForm() {
+  const data = {
+    fullName: document.getElementById('fullName').value,
+    ssn: document.getElementById('ssn').value,
+    dob: document.getElementById('dob').value,
+    address: document.getElementById('address').value,
+    inquiries: document.getElementById('inquiries').value,
+    creditors: []
+  };
+  document.querySelectorAll('.creditor-block').forEach(block => {
+    const c = {};
+    block.querySelectorAll('input[type="text"]').forEach(i => c[i.dataset.field] = i.value);
+    c.reasons = [];
+    block.querySelectorAll('input[type="checkbox"]:checked').forEach(cb => c.reasons.push(cb.dataset.reason));
+    data.creditors.push(c);
+  });
+  localStorage.setItem('disputeForm', JSON.stringify(data));
+  alert('Draft saved to this device.');
+}
+
+function loadForm() {
+  const raw = localStorage.getItem('disputeForm');
+  if (!raw) { alert('No saved draft found.'); return; }
+  const data = JSON.parse(raw);
+  document.getElementById('fullName').value = data.fullName || '';
+  document.getElementById('ssn').value = data.ssn || '';
+  document.getElementById('dob').value = data.dob || '';
+  document.getElementById('address').value = data.address || '';
+  document.getElementById('inquiries').value = data.inquiries || '';
+  document.getElementById('creditorContainer').innerHTML = '';
+  creditorCount = 0;
+  data.creditors.forEach(c => {
+    addCreditor();
+    const block = document.querySelectorAll('.creditor-block')[creditorCount - 1];
+    Object.keys(c).forEach(k => {
+      if (k === 'reasons') {
+        c.reasons.forEach(r => {
+          const cb = block.querySelector(`input[data-reason="${r}"]`);
+          if (cb) cb.checked = true;
+        });
+      } else {
+        const inp = block.querySelector(`input[data-field="${k}"]`);
+        if (inp) inp.value = c[k];
+      }
+    });
+  });
+  alert('Draft loaded.');
+}
+
+function clearForm() {
+  if (!confirm('Clear all fields?')) return;
+  document.querySelectorAll('#dispute input, #dispute textarea').forEach(i => {
+    if (i.type === 'checkbox') i.checked = false;
+    else i.value = '';
+  });
+}
+
+// PWA: service worker + install prompt
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(err => console.log('SW registration failed:', err));
+  });
+}
+
+let deferredPrompt;
+const installBtn = document.getElementById('installBtn');
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  installBtn.classList.add('show');
+});
+installBtn.addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  installBtn.classList.remove('show');
+});
+window.addEventListener('appinstalled', () => {
+  installBtn.classList.remove('show');
+});
+</script>
+</body>
+</html>
